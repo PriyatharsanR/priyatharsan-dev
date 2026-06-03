@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Section } from "@/components/ui/section";
+import { GraduationCap, Award, BookOpen } from "lucide-react";
 
 const educations = [
   {
@@ -9,83 +10,81 @@ const educations = [
     degree: "Bachelor of Science (BSc) in Information Technology",
     duration: "2023 – Present",
     type: "Undergraduate",
+    accent: "emerald",
+    icon: <GraduationCap className="w-6 h-6 text-emerald-400" />
   },
   {
     institution: "ESOFT Metro Campus",
     degree: "Diploma in English",
     duration: "Completed",
     type: "Diploma",
+    accent: "blue",
+    icon: <Award className="w-6 h-6 text-blue-400" />
   },
   {
     institution: "Sithyvinayakar Hindu College",
     degree: "School Education",
     duration: "Completed",
     type: "Primary & Secondary",
+    accent: "violet",
+    icon: <BookOpen className="w-6 h-6 text-purple-400" />
   }
 ];
 
 export function Education() {
   return (
-    <Section id="education" className="py-24 relative">
-      <div className="text-center mb-16 relative z-10">
-        <motion.span 
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-emerald-400 font-mono text-sm tracking-widest uppercase font-semibold block mb-4"
-        >
-          EDUCATION
-        </motion.span>
-        <motion.h2 
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl md:text-5xl font-bold tracking-tight"
-        >
-          Academic Background
-        </motion.h2>
-      </div>
+    <Section id="education" className="py-20 md:py-24 overflow-hidden relative">
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cyan-500/10 to-transparent pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] items-end mb-12">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">
+              Education
+            </span>
+            <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-tight">Academic milestones</h2>
+            <p className="mt-4 max-w-2xl text-foreground/70 leading-7">
+              A clear progression through university, diploma, and school education with a focus on technology, communication and structured learning.
+            </p>
+          </div>
+          <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.35em] text-foreground/60 hidden md:inline-flex">
+            Distinct timeline design
+          </div>
+        </div>
 
-      <div className="max-w-4xl mx-auto space-y-8">
-        {educations.map((edu, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="flex flex-col md:flex-row relative group"
-          >
-            {/* Left Timeline Indicator */}
-            <div className="hidden md:flex flex-col items-center mr-8">
-              <div className="w-12 h-12 rounded-full border-2 border-emerald-500/30 flex items-center justify-center bg-card shadow-sm group-hover:border-emerald-500 transition-colors z-10">
-                <div className="w-3 h-3 rounded-full bg-emerald-400 group-hover:scale-150 transition-transform shadow-[0_0_15px_rgba(52,211,153,0.8)]" />
-              </div>
-              {idx !== educations.length - 1 && (
-                <div className="w-px h-full bg-gradient-to-b from-emerald-500/30 to-transparent absolute top-12 bottom-[-2rem] group-hover:from-emerald-500/50 transition-colors" />
-              )}
-            </div>
+        <div className="relative">
+          <div className="hidden lg:block absolute left-8 top-6 bottom-6 w-px bg-gradient-to-b from-cyan-500/0 via-cyan-500/40 to-cyan-500/0" />
 
-            {/* Content Card */}
-            <div className="flex-1 p-8 rounded-3xl bg-card border border-card-border hover:border-emerald-500/30 hover:scale-[1.01] transition-all duration-300 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-              
-              <div className="flex flex-col md:flex-row justify-between mb-4 md:items-start gap-4">
-                <div>
-                  <h3 className="text-xl md:text-2xl font-bold mb-2">{edu.degree}</h3>
-                  <p className="text-emerald-400 font-medium text-sm md:text-base">{edu.institution}</p>
+          <div className="space-y-8">
+            {educations.map((edu, idx) => (
+              <motion.div
+                key={edu.degree}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#111827]/80 p-6 md:p-8 shadow-2xl backdrop-blur-xl hover:-translate-y-1 hover:border-cyan-300/20 hover:bg-[#16202b] transition-all"
+              >
+                <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 opacity-20" />
+                <div className="relative flex flex-col gap-6 md:flex-row md:items-start">
+                  <div className="flex items-center justify-center h-16 w-16 rounded-3xl border border-white/10 bg-white/5 text-foreground/80 shadow-lg">
+                    {edu.icon}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/60">
+                      <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.32em] ${edu.accent === "emerald" ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300" : edu.accent === "blue" ? "border-blue-500/20 bg-blue-500/10 text-blue-300" : "border-violet-500/20 bg-violet-500/10 text-violet-300"}`}>
+                        {edu.type}
+                      </span>
+                      <span>{edu.duration}</span>
+                    </div>
+                    <h3 className="mt-4 text-2xl font-semibold tracking-tight text-white">{edu.degree}</h3>
+                    <p className="mt-2 text-base leading-7 text-foreground/70">{edu.institution}</p>
+                  </div>
                 </div>
-                <div className="text-right flex flex-col md:items-end gap-1">
-                  <span className="text-xs font-mono text-foreground/50 tracking-widest font-bold uppercase bg-white/5 py-1 px-3 rounded-md border border-white/5">
-                    {edu.duration}
-                  </span>
-                  <span className="text-xs text-foreground/40 font-semibold">{edu.type}</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </Section>
   );

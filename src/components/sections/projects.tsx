@@ -57,7 +57,7 @@ const projects = [
 
 export function Projects() {
   return (
-    <Section id="work" className="py-24 relative">
+    <Section id="projects" className="py-24 relative">
       <div className="flex items-center justify-between mb-16">
         <motion.div
            initial={{ opacity: 0, x: -20 }}
@@ -73,14 +73,14 @@ export function Projects() {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          href="#work" 
+          href="#projects" 
           className="hidden md:flex items-center gap-2 text-sm font-medium text-foreground/70 hover:text-white transition-colors group"
         >
           Explore all projects <ArrowUpRight className="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
         </motion.a>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
         {projects.map((project, idx) => (
           <motion.div
             key={project.title}
@@ -88,9 +88,9 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: idx * 0.15 }}
-            className="group relative flex flex-col rounded-3xl bg-[#131722] border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(59,130,246,0.1)] focus-within:-translate-y-2 focus-within:shadow-[0_20px_40px_rgba(59,130,246,0.1)]"
+            className="group relative flex flex-col rounded-3xl bg-[#131722]/80 backdrop-blur-sm border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(59,130,246,0.15)] focus-within:-translate-y-2 focus-within:shadow-[0_20px_40px_rgba(59,130,246,0.15)]"
           >
-            <div className="relative h-64 w-full overflow-hidden">
+            <div className="relative h-48 w-full overflow-hidden">
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-500 z-10" />
               <img 
                 src={project.image} 
@@ -99,26 +99,26 @@ export function Projects() {
               />
             </div>
             
-            <div className="p-8 flex flex-col flex-grow">
-              <div className="flex flex-wrap gap-2 mb-6">
+            <div className="p-6 flex flex-col flex-grow">
+              <div className="flex flex-wrap gap-2 mb-4">
                 {project.stack.map(tech => (
-                  <span key={tech} className="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[11px] uppercase tracking-wider font-semibold text-foreground/80">
+                  <span key={tech} className="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] uppercase tracking-wider font-semibold text-foreground/80 transition-colors group-hover:border-white/20">
                     {tech}
                   </span>
                 ))}
               </div>
               
-              <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-              <p className="text-foreground/60 text-sm leading-relaxed mb-8 flex-grow">
+              <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+              <p className="text-foreground/60 text-sm leading-relaxed mb-6 flex-grow">
                 {project.description}
               </p>
               
-              <div className="flex items-center gap-6 mt-auto">
-                <a href={project.live} className="flex items-center gap-2 text-sm font-semibold hover:text-blue-400 transition-colors">
-                  View Case Study <ArrowUpRight className="w-4 h-4" />
+              <div className="flex items-center justify-between mt-auto">
+                <a href={project.live} className="flex items-center gap-1.5 text-xs font-semibold hover:text-blue-400 transition-colors">
+                  Case Study <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
-                <a href={project.github} className="flex items-center gap-2 text-sm font-semibold hover:text-emerald-400 transition-colors text-foreground/60">
-                  <GithubIcon className="w-4 h-4" /> Repo
+                <a href={project.github} className="flex items-center gap-1.5 text-xs font-semibold hover:text-emerald-400 transition-colors text-foreground/60">
+                  <GithubIcon className="w-3.5 h-3.5" /> Repo
                 </a>
               </div>
             </div>

@@ -24,10 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
     >
-      <body className="min-h-screen bg-background text-foreground tracking-wide font-sans antialiased overflow-x-hidden pt-24 pb-12">
+      <body className="min-h-screen bg-background text-foreground tracking-wide font-sans antialiased overflow-x-hidden scroll-smooth">
         <div className="fixed inset-0 z-[-1] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/20 via-background to-background pointer-events-none" />
         {children}
       </body>
