@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex min-h-screen flex-col w-full overflow-hidden">
+      <main className="flex min-h-screen flex-col w-full overflow-x-hidden">
         <Hero />
         <About />
         <Experience />

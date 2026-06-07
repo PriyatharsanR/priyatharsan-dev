@@ -22,6 +22,13 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
@@ -61,7 +68,7 @@ export function Navbar() {
             : "bg-transparent py-6"
         )}
       >
-        <div className="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full flex items-center justify-between gap-4">
           <Link href="#home" className="font-extrabold text-xl md:text-2xl tracking-tighter uppercase transition-opacity hover:opacity-80 z-50">
             Priyatharsan<span className="text-primary">.dev</span>
           </Link>
@@ -94,8 +101,6 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden lg:block w-[110px]" /> {/* Spacer for centering */}
-
           {/* Mobile Menu Button */}
           <button 
             className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 text-foreground z-50 active:scale-95 transition-transform"
@@ -114,7 +119,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl flex items-center justify-center lg:hidden"
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl flex items-center justify-center lg:hidden pt-20 px-6 overflow-y-auto"
           >
             <nav className="flex flex-col items-center gap-8">
               {NAV_LINKS.map((link, i) => (
@@ -128,7 +133,7 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
                     className={cn(
-                      "text-2xl font-bold tracking-tight transition-colors",
+                      "text-2xl font-bold tracking-tight transition-colors py-2 px-4 rounded-xl active:bg-white/5",
                       activeSection === link.href.substring(1)
                         ? "text-primary"
                         : "text-foreground/60 hover:text-foreground"

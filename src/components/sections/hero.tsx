@@ -1,137 +1,190 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, MapPin } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
-export function Hero() {
-  const titles = [
-    "Software Engineer",
-    "Full-Stack Developer",
-    "AI/ML Enthusiast"
-  ];
+const titles = [
+  "Software Engineer",
+  "Full-Stack Developer",
+  "AI/ML Enthusiast",
+];
 
+const highlights = [
+  { value: "3+", label: "Years learning & building" },
+  { value: "5+", label: "Projects shipped" },
+  { value: "RUSL", label: "IT Undergraduate" },
+];
+
+export function Hero() {
   const [titleIndex, setTitleIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setTitleIndex((prev) => (prev + 1) % titles.length);
-    }, 3000); // Change title every 3 seconds
+    }, 3000);
     return () => clearInterval(interval);
-  }, [titles.length]);
+  }, []);
 
   return (
-    <Section id="home" className="min-h-[100vh] flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-1/4 -left-20 w-72 h-72 lg:w-96 lg:h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-72 h-72 lg:w-96 lg:h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
+    <Section
+      id="home"
+      className="min-h-[min(92vh,900px)] flex items-start justify-center pt-32 md:pt-38 md:py-32 relative overflow-hidden"
+    >
+      {/* Background */}
+      <div
+        className="absolute inset-0 opacity-[0.35] pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.12) 1px, transparent 0)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(100%,800px)] h-[420px] bg-gradient-to-b from-blue-500/15 via-violet-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-24 w-80 h-80 bg-emerald-500/12 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full relative z-10 max-w-7xl mx-auto px-6">
-        {/* Left Content */}
-        <div className="flex flex-col space-y-10 order-2 lg:order-1 text-center lg:text-left items-center lg:items-start max-w-2xl mx-auto lg:mx-0 w-full">
-          <div className="space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter leading-[1.1] text-white"
+      <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center w-full relative z-10">
+        {/* Left — copy */}
+        <div className="flex flex-col order-2 lg:order-1 text-center lg:text-left items-center lg:items-start w-full">
+          
+
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-3xl sm:text-5xl md:text-[3.25rem] lg:text-6xl font-bold tracking-tight leading-[1.08] text-white break-words"
+          >
+            Hi, I&apos;m{" "}
+            <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-cyan-200">
+              Rakunathan Priyatharsan
+            </span>
+          </motion.h1>
+
+          <div className="mt-5 flex flex-col gap-3 items-center lg:items-start w-full">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-foreground/55 font-mono uppercase tracking-wide sm:tracking-widest text-center lg:text-left"
             >
-              Hi, I'm <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white/60">
-                Rakunathan <br className="hidden md:block lg:hidden" /> Priyatharsan
-              </span>
-            </motion.h1>
+              <span>IT Undergraduate</span>
+              <MapPin className="w-4 h-4 text-blue-400/80 shrink-0" />
+              <span>Rajarata University</span>
+            </motion.div>
 
-            <div className="flex flex-col gap-2 h-20 md:h-16 overflow-hidden items-center lg:items-start">
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.4 }}
-                className="text-foreground/60 font-mono text-sm uppercase tracking-widest"
-              >
-                IT Undergraduate @RUSL
-              </motion.p>
-
-              <div className="relative w-full text-blue-400 font-mono text-lg md:text-xl font-bold uppercase tracking-wide flex justify-center lg:justify-start">
-                <AnimatePresence mode="popLayout">
-                  <motion.div
-                    key={titleIndex}
-                    initial={{ y: 20, opacity: 0, filter: "blur(10px)" }}
-                    animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                    exit={{ y: -20, opacity: 0, filter: "blur(10px)" }}
-                    transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-                    className="absolute whitespace-nowrap"
-                  >
-                    {titles[titleIndex]}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+            <div className="relative h-9 md:h-10 w-full max-w-md flex justify-center lg:justify-start overflow-hidden">
+              <AnimatePresence mode="popLayout">
+                <motion.p
+                  key={titleIndex}
+                  initial={{ y: 24, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -24, opacity: 0 }}
+                  transition={{ duration: 0.45, type: "spring", stiffness: 120 }}
+                  className="absolute left-1/2 lg:left-0 -translate-x-1/2 lg:translate-x-0 text-base sm:text-lg md:text-xl font-bold text-blue-400 font-mono tracking-wide whitespace-nowrap"
+                >
+                  {titles[titleIndex]}
+                </motion.p>
+              </AnimatePresence>
+              <span className="absolute bottom-0 left-1/2 lg:left-0 -translate-x-1/2 lg:translate-x-0 h-0.5 w-28 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" />
             </div>
           </div>
 
           <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+            className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start w-full"
+          >
+            {highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 backdrop-blur-sm min-w-[7.5rem] text-center lg:text-left"
+              >
+                <p className="text-lg font-bold text-white leading-none">{item.value}</p>
+                <p className="text-xs text-foreground/50 mt-1">{item.label}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4 w-full sm:w-auto"
+            transition={{ delay: 0.55 }}
+            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto"
           >
             <a
               href="#contact"
-              className="group px-8 py-4 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:bg-blue-600 transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] active:scale-95"
+              className="group relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 text-white text-base font-semibold flex items-center justify-center gap-2 shadow-[0_0_32px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
-              Contact Me
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+              <span className="relative flex items-center gap-2">
+                Let&apos;s connect
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
             </a>
             <a
-              href="/Resume-Rakunathan-Priyatharsan.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-full border border-white/10 bg-white/5 text-foreground font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-all hover:scale-105 active:scale-95 backdrop-blur-sm"
+              href="#projects"
+              className="group px-8 py-3.5 rounded-full border border-white/15 bg-white/5 text-base font-semibold text-foreground flex items-center justify-center gap-2 hover:bg-white/10 hover:border-blue-400/40 backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
-              Download CV
+              <Sparkles className="w-4 h-4 text-blue-400" />
+              Explore work
+              <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
             </a>
           </motion.div>
         </div>
 
-        {/* Right Content */}
+        {/* Right — portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
           className="relative flex justify-center order-1 lg:order-2"
         >
           <div className="relative group">
-            {/* Animated Rings */}
-            <div className="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-emerald-500/20 rounded-[2.5rem] blur-2xl group-hover:blur-3xl transition-all duration-500 opacity-50" />
+            <div className="absolute inset-0 rounded-[2rem] lg:rounded-[2.5rem] bg-gradient-to-br from-blue-500/30 via-violet-500/20 to-emerald-500/25 blur-2xl opacity-60 group-hover:opacity-80 transition-opacity duration-500 scale-105" />
+            <div className="absolute -inset-[2px] rounded-[2.05rem] lg:rounded-[2.55rem] bg-gradient-to-br from-blue-500/50 via-cyan-400/30 to-violet-500/40 opacity-80" />
 
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-[450px] lg:h-[450px] rounded-[2rem] lg:rounded-[3rem] overflow-hidden border border-white/10 bg-[#1e2333] shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden border border-white/15 bg-[#141a2b] shadow-2xl ring-1 ring-white/10">
               <Image
                 src="/my pic.jpeg"
                 alt="Rakunathan Priyatharsan"
                 fill
-                className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-1000 ease-in-out scale-110 group-hover:scale-100"
+                sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 400px"
+                className="object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent opacity-50" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
 
-            {/* Floating Badges */}
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-8 p-4 rounded-2xl bg-card border border-card-border shadow-2xl backdrop-blur-md z-20 hidden sm:block"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 px-4 py-3 rounded-2xl bg-[#141a2b]/90 border border-white/10 shadow-xl backdrop-blur-md z-20 hidden sm:flex"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                <div className="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-400 border border-blue-500/20">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
                 </div>
                 <div>
-                  <p className="text-[10px] font-mono text-foreground/40 font-bold uppercase tracking-widest">Specialization</p>
-                  <p className="text-sm font-bold">Software Eng.</p>
+                  <p className="text-xs font-mono text-foreground/45 uppercase tracking-wider">Focus</p>
+                  <p className="text-sm font-semibold text-white">Software Engineering</p>
                 </div>
               </div>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute -top-2 -right-2 md:top-4 md:-right-6 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 backdrop-blur-md z-20 hidden sm:block"
+            >
+              <p className="text-xs font-semibold text-emerald-300">Intern @ PayMedia</p>
             </motion.div>
           </div>
         </motion.div>

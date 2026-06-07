@@ -1,47 +1,107 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Section } from "@/components/ui/section";
+import { Section, SectionHeader, sectionTypography } from "@/components/ui/section";
+import { Code2, Globe, Brain, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const highlights = [
+  {
+    icon: Code2,
+    label: "Full-Stack Dev",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10",
+    border: "border-blue-500/20"
+  },
+  {
+    icon: Brain,
+    label: "AI / ML",
+    color: "text-purple-400",
+    bg: "bg-purple-500/10",
+    border: "border-purple-500/20"
+  },
+  {
+    icon: Globe,
+    label: "Web Technologies",
+    color: "text-emerald-400",
+    bg: "bg-emerald-500/10",
+    border: "border-emerald-500/20"
+  }
+];
 
 export function About() {
   return (
-    <Section id="about" className="py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-blue-500/10 to-transparent pointer-events-none" />
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="grid gap-12 lg:grid-cols-2 items-start">
+    <Section id="about" className="relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-blue-500/8 to-transparent pointer-events-none" />
+
+      <div className="relative z-10">
+        <SectionHeader
+          label="About Me"
+          title={
+            <>
+              Building software <br className="hidden md:block" />
+              <span className="text-blue-300">that matters.</span>
+            </>
+          }
+        />
+
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] items-start">
           {/* Left Column */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-8 text-blue-300">My Story</h2>
-            <div className="space-y-6 text-foreground/80 text-base md:text-lg leading-relaxed">
-              <p>
-                Hi, I'm <strong>Rakunathan Priyatharsan</strong>, an IT undergraduate at <strong>Rajarata University of Sri Lanka (RUSL)</strong> and currently working as an <strong>Intern Software Engineer at PayMedia (Pvt) Ltd</strong>.
-              </p>
-              <p>
-                I am passionate about software engineering and enjoy building practical solutions that solve real-world problems. My primary interests lie in <strong>full-stack development</strong>, <strong>web technologies</strong>, and <strong>system design</strong>, while continuously expanding my knowledge in <strong>Artificial Intelligence and Machine Learning</strong>.
-              </p>
-            </div>
+            <p className={cn(sectionTypography.bodyMuted, "mb-4")}>
+              I'm <strong className="text-white">Rakunathan Priyatharsan</strong>, an IT undergraduate at{" "}
+              <strong className="text-white">Rajarata University of Sri Lanka</strong> and Intern Software Engineer at{" "}
+              <strong className="text-white">PayMedia (Pvt) Ltd</strong>.
+            </p>
+
+            <p className="text-foreground/60 text-base leading-relaxed">
+              Passionate about building practical, scalable software through hands-on experience in full-stack development, web technologies, and AI/ML - continuously growing as an engineer.
+            </p>
+
+            <a
+              href="#contact"
+              className="mt-8 inline-flex items-center gap-2 text-base font-semibold text-blue-400 hover:text-blue-300 transition-colors group"
+            >
+              Get in touch
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
           </motion.div>
 
           {/* Right Column */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-6"
+            className="space-y-5"
           >
-            <p className="text-foreground/80 text-base md:text-lg leading-relaxed">
-              Through academic, personal, and industry projects, I have gained experience in web development, mobile applications, and AI/ML solutions. I enjoy building practical software, learning modern technologies, and continuously improving my skills as a Software Engineer.
-            </p>
+            {/* Focus Areas */}
+            <div className="grid grid-cols-1 gap-3">
+              {highlights.map((item, i) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.1 }}
+                  className={`flex items-center gap-4 p-4 rounded-xl border ${item.border} ${item.bg} backdrop-blur-sm`}
+                >
+                  <div className={`w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center ${item.color} flex-shrink-0`}>
+                    <item.icon className="w-5 h-5" />
+                  </div>
+                  <span className={`font-semibold text-base ${item.color}`}>{item.label}</span>
+                </motion.div>
+              ))}
+            </div>
 
-            {/* Quote/Highlight Box */}
-            <div className="rounded-lg border-l-4 border-blue-400 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="text-foreground/70 italic font-medium">
+            {/* Quote */}
+            <div className="rounded-xl border-l-4 border-blue-400/60 bg-white/5 px-5 py-4 backdrop-blur-sm">
+              <p className="text-foreground/60 italic text-base leading-relaxed">
                 "Building practical software means creating solutions that are not just functional, but maintainable, scalable, and user-centered."
               </p>
             </div>

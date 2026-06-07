@@ -23,11 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark`}
-    >
-      <body className="min-h-screen bg-background text-foreground tracking-wide font-sans antialiased overflow-x-hidden scroll-smooth">
+    <html lang="en" className="scroll-smooth dark">
+      <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background text-foreground tracking-wide font-sans antialiased overflow-x-hidden scroll-smooth`}>
         <div className="fixed inset-0 z-[-1] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/20 via-background to-background pointer-events-none" />
         {children}
       </body>
