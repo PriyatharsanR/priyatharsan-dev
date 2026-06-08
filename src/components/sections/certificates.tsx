@@ -25,6 +25,13 @@ const categories: { name: CertificateCategory; icon: React.ElementType; descript
 const certificatesData: Record<CertificateCategory, Certificate[]> = {
   "Learning and Education": [
     {
+      title: "Agile Mastery",
+      institution: "Participated in a one-day workshop focused on Agile methodologies, teamwork, and project management practices.",
+      date: "Completed",
+      image: "/Certifications/Learning and Education/Agile Mastery.png",
+      pdf: "/Certifications/Learning and Education/Agile Mastery.pdf"
+    },
+    {
       title: "Google AI Essentials",
       institution: "Google",
       date: "Completed",
@@ -100,12 +107,21 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
   ],
   "Achievements": [
     {
-      title: "Anuradhapura Colors 2023",
-      institution: "Annual Award Ceremony",
-      date: "2023",
-      image: "/Certifications/Achievements/Anuradhapura colors 2023.png",
-      pdf: "/Certifications/Achievements/Anuradhapura colors 2023.pdf"
+      title: "Top 10 Project Showcase - 7th Place",
+      institution: "Innorbit Carnival",
+      date: "2025",
+      image: "/Certifications/Achievements/Top 10 Project Showcase Innorbit Carnival - 7th place.png",
+      pdf: "/Certifications/Achievements/Top 10 Project Showcase Innorbit Carnival - 7th place.pdf"
     },
+
+    {
+      title: "IEEE Xtreme 19.0",
+      institution: "NPKoders Team | IEEE",
+      date: "2025",
+      image: "/Certifications/Achievements/IEEE_XTREME_19.0_NPKoders.png",
+      pdf: "/Certifications/Achievements/IEEE_XTREME_19.0_NPKoders.pdf"
+    },
+
     {
       title: "Anuradhapura Colors 2024",
       institution: "Annual Award Ceremony",
@@ -113,6 +129,23 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       image: "/Certifications/Achievements/Anuradhapura colors 2024.png",
       pdf: "/Certifications/Achievements/Anuradhapura colors 2024.pdf"
     },
+
+    {
+      title: "Anuradhapura Colors 2023",
+      institution: "Annual Award Ceremony",
+      date: "2023",
+      image: "/Certifications/Achievements/Anuradhapura colors 2023.png",
+      pdf: "/Certifications/Achievements/Anuradhapura colors 2023.pdf"
+    },
+
+    {
+      title: "IEEE Xtreme 18.0",
+      institution: "NPcoders Team | IEEE",
+      date: "2024",
+      image: "/Certifications/Achievements/IEEE_XTREME_18.0_NPcoders.png",
+      pdf: "/Certifications/Achievements/IEEE_XTREME_18.0_NPcoders.pdf"
+    },
+    
     {
       title: "Bitcode Certificate",
       institution: "BITCODE V5.o Preselection Round Inter University Coding Competition",
@@ -129,11 +162,13 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
   ],
   "Leadership": [
     {
-      title: "Organizing Committee Member",
-      institution: "RUSL Xtreme 1.0 Mini Hackathon",
-      date: "Completed",
-      image: "/Certifications/Leadership/Organizing Committee (OC) Member for the RUSL Xtreme 1.0 Mini Hackathon.jpg"
+      title: "IEEE Publicity Team Leader",
+      institution: "IEEE Student Branch of Rajarata University of Sri Lanka",
+      date: "2025",
+      image: "/Certifications/Leadership/IEEE Publicity Team leader-2025.png",
+      pdf: "/Certifications/Leadership/IEEE Publicity Team leader-2025.pdf"
     },
+    
     {
       title: "YSPL Summit Participation",
       institution: "IEEE Student Branch of Rajarata University of Sri Lanka",
@@ -141,13 +176,27 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       image: "/Certifications/Leadership/Priyatharsan-Participated in the YSPL Summit.png",
       pdf: "/Certifications/Leadership/Priyatharsan-Participated in the YSPL Summit.pdf"
     },
+
     {
       title: "Web Development Team Member",
       institution: "IEEE WIE Student Branch Affinity Group - RUSL",
       date: "2025",
       image: "/Certifications/Leadership/WIE Web development team member.png",
       pdf: "/Certifications/Leadership/WIE Web development team member.pdf"
-    }
+    },
+
+    {
+      title: "RUSL Cricket Team Member",
+      institution: "Rajarata University of Sri Lanka",
+      date: "2024",
+      image: "/Certifications/Leadership/RUSL Cricket Team Member.jpeg"
+    },
+    {
+      title: "Organizing Committee Member",
+      institution: "RUSL Xtreme 1.0 Mini Hackathon",
+      date: "Completed",
+      image: "/Certifications/Leadership/Organizing Committee (OC) Member for the RUSL Xtreme 1.0 Mini Hackathon.jpg"
+    },
   ]
 };
 
@@ -168,7 +217,7 @@ export function Certificates() {
   }, [selectedCategory, enlargedImage]);
 
   return (
-    <Section id="certificates" className="relative py-16 md:py-30">
+    <Section id="certificates" className="relative py-16 md:py-24">
       <SectionHeader
         label="Credentials"
         title="Certificates & Awards"
@@ -239,8 +288,8 @@ export function Certificates() {
                 </button>
               </div>
 
-              <div className="p-6 md:p-8 overflow-y-auto">
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="p-4 sm:p-6 md:p-8 overflow-y-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
                   {certificatesData[selectedCategory].map((cert, idx) => (
                     <motion.div
                       key={cert.title + idx}
@@ -250,7 +299,7 @@ export function Certificates() {
                       className="group flex flex-col h-full bg-[#131722]/80 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-blue-500/30 transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.15)]"
                     >
                       {/* Text Content - Flex Grow pushes everything else to bottom */}
-                      <div className="p-8 flex flex-col items-center text-center flex-grow">
+                      <div className="p-4 sm:p-6 md:p-8 flex flex-col items-center text-center flex-grow">
                         <div className="text-blue-400 mb-6 group-hover:scale-110 transition-transform duration-500 drop-shadow-md">
                           {/* Custom jagged star SVG */}
                           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" className="text-blue-400/90 group-hover:text-blue-400">
@@ -271,7 +320,7 @@ export function Certificates() {
                       <div className="mt-auto flex flex-col w-full">
                         {/* Image Box */}
                         <div
-                          className="px-6 pb-6 w-full cursor-zoom-in"
+                          className="px-4 sm:px-6 pb-4 sm:pb-6 w-full cursor-zoom-in"
                           onClick={() => setEnlargedImage(cert.image)}
                         >
                           <div className="relative block w-full aspect-[4/3] bg-white rounded-xl overflow-hidden p-2 shadow-inner group-hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-shadow duration-300">
