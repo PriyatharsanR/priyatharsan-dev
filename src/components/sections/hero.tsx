@@ -31,7 +31,7 @@ export function Hero() {
   return (
     <Section
       id="home"
-      className="min-h-[min(92vh,900px)] flex items-start justify-center pt-32 md:pt-38 md:py-32 relative overflow-hidden"
+      className="min-h-[min(92vh,900px)] flex items-start justify-center pt-28 md:pt-38 md:py-32 relative overflow-hidden"
     >
       {/* Background */}
       <div
