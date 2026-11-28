@@ -6,41 +6,94 @@ import { Section, SectionHeader, sectionTypography } from "@/components/ui/secti
 import { Briefcase, Building2, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const experiences = [
+interface ExperienceRole {
+  role: string;
+  duration: string;
+  isCurrent?: boolean;
+  description: string[];
+}
+
+interface ExperienceItem {
+  company: string;
+  duration?: string;
+  roles: ExperienceRole[];
+}
+
+const experiences: ExperienceItem[] = [
   {
-    role: "Intern Software Engineer",
     company: "PayMedia (Pvt) Ltd",
     duration: "May 2026 – Present",
-    description: [
-      "Working as a Software Engineering Intern within the core product team.",
-      "Gaining industry experience in backend development and enterprise software systems.",
-      "Learning and contributing to scalable software development, API design, databases, and modern engineering practices."
+    roles: [
+      {
+        role: "Associate Software Engineer",
+        duration: "Present",
+        isCurrent: true,
+        description: []
+      },
+      {
+        role: "Software Engineer Intern",
+        duration: "May 2026 – Nov 2026",
+        description: [
+          "Contributed to full-stack development for banking and fintech applications using Java, Spring Boot, React, and Next.js.",
+          "Worked on backend development, API design, database integration, and enterprise software systems.",
+          "Collaborated with the engineering team on maintainable frontend and backend features following modern software engineering practices."
+        ]
+      }
     ]
   },
   {
-    role: "Publicity Team Lead",
     company: "IEEE SB of Rajarata University",
-    duration: "Feb 2025 – Mar 2026",
-    description: [
-      "Led publicity and communication activities aiming to maximize visibility and student participation.",
-      "Coordinated promotions and student engagement initiatives across multiple digital platforms.",
-      "Worked collaboratively within IEEE to bridge the gap between students and technology events."
+    roles: [
+      {
+        role: "Publicity Team Lead",
+        duration: "Feb 2025 – Mar 2026",
+        description: [
+          "Led publicity and communication activities aiming to maximize visibility and student participation.",
+          "Coordinated promotions and student engagement initiatives across multiple digital platforms.",
+          "Worked collaboratively within IEEE to bridge the gap between students and technology events."
+        ]
+      }
     ]
   },
   {
-    role: "Web Development Member",
     company: "WIE Affinity Group, IEEE SB RUSL",
-    duration: "Aug 2024 – Aug 2025",
-    description: [
-      "Contributed to web-related activities and core frontend development tasks.",
-      "Worked with the team on technical and web development initiatives to support the community.",
-      "Supported student community technology projects by building maintainable web interfaces."
+    roles: [
+      {
+        role: "Web Development Member",
+        duration: "Aug 2024 – Aug 2025",
+        description: [
+          "Contributed to web-related activities and core frontend development tasks.",
+          "Worked with the team on technical and web development initiatives to support the community.",
+          "Supported student community technology projects by building maintainable web interfaces."
+        ]
+      }
     ]
   }
 ];
 
+function RoleBullets({ items }: { items: string[] }) {
+  if (items.length === 0) return null;
+
+  return (
+    <ul className="space-y-2.5">
+      {items.map((item, i) => (
+        <li
+          key={i}
+          className={`flex items-start gap-3 text-foreground/70 ${sectionTypography.body} leading-relaxed group-hover:text-foreground/90 transition-colors`}
+        >
+          <span className="text-blue-500 font-bold mt-1 text-base">▹</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Experience() {
   const [activeTab, setActiveTab] = useState(0);
+  const activeExperience = experiences[activeTab];
+  const hasCurrentRole = activeExperience.roles.some((item) => item.isCurrent);
+  const isMultiRole = activeExperience.roles.length > 1;
 
   return (
     <Section id="experience" className="overflow-hidden relative py-12 md:py-25">
@@ -59,7 +112,7 @@ export function Experience() {
               className="hidden md:block absolute left-0 w-[2px] bg-blue-500 rounded-full z-10"
               initial={false}
               animate={{ 
-                top: `${activeTab * 60}px`,
+                top: `${activeTab * 64}px`,
                 height: "56px"
               }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -98,36 +151,102 @@ export function Experience() {
                 <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/20 blur-[80px] group-hover:bg-blue-500/30 transition-colors duration-500 rounded-full" />
 
                 <div className="relative z-10 space-y-4">
-                  {/* Header */}
-                  <div>
-                    <h3 className={`${sectionTypography.cardTitle} font-bold text-white mb-1.5 flex items-center gap-2`}>
-                      <Briefcase className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                      {experiences[activeTab].role}
-                    </h3>
-                    <div className={`flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-emerald-400/90 font-medium ${sectionTypography.caption}`}>
-                      <span className="flex items-center gap-2">
-                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                         {experiences[activeTab].company}
-                      </span>
-                      <span className="hidden sm:block text-white/20">•</span>
-                      <span className={`flex items-center gap-1.5 text-foreground/50 font-mono ${sectionTypography.caption}`}>
-                        <Calendar className="w-3.5 h-3.5" />
-                        {experiences[activeTab].duration}
-                      </span>
-                    </div>
-                  </div>
+                  {isMultiRole ? (
+                    <>
+                      {/* Company Header */}
+                      <div>
+                        <h3 className={`${sectionTypography.cardTitle} font-bold text-white mb-1.5 flex items-center gap-2`}>
+                          <Building2 className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                          {activeExperience.company}
+                        </h3>
+                        <div className={`flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-emerald-400/90 font-medium ${sectionTypography.caption}`}>
+                          <span className="flex items-center gap-2">
+                            <span
+                              className={cn(
+                                "w-1.5 h-1.5 rounded-full bg-emerald-400",
+                                hasCurrentRole && "animate-pulse"
+                              )}
+                            />
+                            {hasCurrentRole ? "Current" : "Completed"}
+                          </span>
+                          {activeExperience.duration && (
+                            <>
+                              <span className="hidden sm:block text-white/20">•</span>
+                              <span className={`flex items-center gap-1.5 text-foreground/50 font-mono ${sectionTypography.caption}`}>
+                                <Calendar className="w-3.5 h-3.5" />
+                                {activeExperience.duration}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </div>
 
-                  <hr className="border-white/5" />
+                      <hr className="border-white/5" />
 
-                  {/* Bullet Points */}
-                  <ul className="space-y-2.5">
-                    {experiences[activeTab].description.map((item, i) => (
-                      <li key={i} className={`flex items-start gap-3 text-foreground/70 ${sectionTypography.body} leading-relaxed group-hover:text-foreground/90 transition-colors`}>
-                        <span className="text-blue-500 font-bold mt-1 text-base">▹</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                      {/* Role Progression Timeline */}
+                      <div className="relative pl-6 space-y-6 pt-1">
+                        <div className="absolute left-[5px] top-3 bottom-3 w-px bg-white/10" />
+                        {activeExperience.roles.map((roleItem) => (
+                          <div key={roleItem.role} className="relative space-y-3">
+                            <span
+                              className={cn(
+                                "absolute -left-6 top-2 w-[11px] h-[11px] rounded-full border-2",
+                                roleItem.isCurrent
+                                  ? "bg-emerald-400 border-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.7)]"
+                                  : "bg-[#131722] border-blue-400"
+                              )}
+                            />
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                              <h4 className="text-base md:text-lg font-semibold text-white">
+                                {roleItem.role}
+                              </h4>
+                              {roleItem.isCurrent ? (
+                                <span className="inline-flex w-fit items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-mono font-medium text-emerald-300">
+                                  {roleItem.duration}
+                                </span>
+                              ) : (
+                                <span className={`flex items-center gap-1.5 text-foreground/50 font-mono ${sectionTypography.caption}`}>
+                                  <Calendar className="w-3.5 h-3.5" />
+                                  {roleItem.duration}
+                                </span>
+                              )}
+                            </div>
+                            <RoleBullets items={roleItem.description} />
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {/* Single-Role Header */}
+                      <div>
+                        <h3 className={`${sectionTypography.cardTitle} font-bold text-white mb-1.5 flex items-center gap-2`}>
+                          <Briefcase className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                          {activeExperience.roles[0].role}
+                        </h3>
+                        <div className={`flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-emerald-400/90 font-medium ${sectionTypography.caption}`}>
+                          <span className="flex items-center gap-2">
+                            <span
+                              className={cn(
+                                "w-1.5 h-1.5 rounded-full bg-emerald-400",
+                                hasCurrentRole && "animate-pulse"
+                              )}
+                            />
+                            {activeExperience.company}
+                          </span>
+                          <span className="hidden sm:block text-white/20">•</span>
+                          <span className={`flex items-center gap-1.5 text-foreground/50 font-mono ${sectionTypography.caption}`}>
+                            <Calendar className="w-3.5 h-3.5" />
+                            {activeExperience.roles[0].duration}
+                          </span>
+                        </div>
+                      </div>
+
+                      <hr className="border-white/5" />
+
+                      <RoleBullets items={activeExperience.roles[0].description} />
+                    </>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>

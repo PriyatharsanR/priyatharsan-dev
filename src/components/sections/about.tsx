@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Section, SectionHeader, sectionTypography } from "@/components/ui/section";
-import { Code2, Globe, Brain, ArrowRight } from "lucide-react";
+import { Code2, Cloud, Brain, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const highlights = [
@@ -21,8 +21,8 @@ const highlights = [
     border: "border-purple-500/20"
   },
   {
-    icon: Globe,
-    label: "Web Technologies",
+    icon: Cloud,
+    label: "Cloud & AWS",
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
     border: "border-emerald-500/20"
@@ -39,8 +39,7 @@ export function About() {
           label="About Me"
           title={
             <>
-              Building software <br className="hidden md:block" />
-              <span className="text-blue-300">that matters.</span>
+              A little <span className="text-blue-300">about me.</span>
             </>
           }
         />
@@ -54,13 +53,21 @@ export function About() {
             transition={{ duration: 0.6 }}
           >
             <p className={cn(sectionTypography.bodyMuted, "mb-4")}>
-              I'm <strong className="text-white">Rakunathan Priyatharsan</strong>, an IT undergraduate at{" "}
-              <strong className="text-white">Rajarata University of Sri Lanka</strong> and Intern Software Engineer at{" "}
-              <strong className="text-white">PayMedia (Pvt) Ltd</strong>.
+              I&apos;m <strong className="text-white">Rakunathan Priyatharsan</strong>, a{" "}
+              <strong className="text-white">Software Engineer</strong> with experience in full-stack development and a strong interest in artificial intelligence and machine learning.
+            </p>
+
+            <p className="text-foreground/60 text-base leading-relaxed mb-4">
+              I graduated from <strong className="text-white">Rajarata University of Sri Lanka</strong> with a{" "}
+              <strong className="text-white">BSc in Information Technology (Second Class Upper Division)</strong>. I enjoy building applications, solving technical problems and exploring new technologies.
+            </p>
+
+            <p className="text-foreground/60 text-base leading-relaxed mb-4">
+              I work with Java, Spring Boot, React and Next.js, and I&apos;m currently expanding my knowledge of AWS and cloud computing.
             </p>
 
             <p className="text-foreground/60 text-base leading-relaxed">
-              Passionate about building practical, scalable software through hands-on experience in full-stack development, web technologies, and AI/ML - continuously growing as an engineer.
+              Outside of work, I enjoy playing cricket.
             </p>
 
             <a
@@ -102,7 +109,7 @@ export function About() {
             {/* Quote */}
             <div className="rounded-xl border-l-4 border-blue-400/60 bg-white/5 px-5 py-4 backdrop-blur-sm">
               <p className="text-foreground/60 italic text-base leading-relaxed">
-                "Building practical software means creating solutions that are not just functional, but maintainable, scalable, and user-centered."
+                &ldquo;Building practical software means creating solutions that are not just functional, but maintainable, scalable, and user-centered.&rdquo;
               </p>
             </div>
           </motion.div>

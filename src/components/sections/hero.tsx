@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, MapPin } from "lucide-react";
+import { ArrowRight, Sparkles, GraduationCap } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -13,9 +13,9 @@ const titles = [
 ];
 
 const highlights = [
-  { value: "3+", label: "Years learning & building" },
-  { value: "5+", label: "Projects shipped" },
-  { value: "RUSL", label: "IT Undergraduate" },
+  { value: "BSc in IT", label: "Second Class Upper" },
+  { value: "PayMedia", label: "Associate SE" },
+  { value: "5+", label: "Technical Projects" },
 ];
 
 export function Hero() {
@@ -71,8 +71,9 @@ export function Hero() {
               transition={{ delay: 0.35 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-foreground/55 font-mono uppercase tracking-wide sm:tracking-widest text-center lg:text-left"
             >
-              <span>IT Undergraduate</span>
-              <MapPin className="w-4 h-4 text-blue-400/80 shrink-0" />
+              <GraduationCap className="w-4 h-4 text-blue-400/80 shrink-0" />
+              <span>BSc in Information Technology</span>
+              <span aria-hidden="true" className="text-foreground/30">•</span>
               <span>Rajarata University</span>
             </motion.div>
 
@@ -182,9 +183,9 @@ export function Hero() {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute -top-2 -right-2 md:top-4 md:-right-6 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 backdrop-blur-md z-20 hidden sm:block"
+              className="absolute -top-2 -right-2 md:top-4 md:-right-6 px-3 py-2 rounded-xl bg-[#141a2b]/90 border border-emerald-500/40 shadow-xl backdrop-blur-md z-20 hidden sm:block"
             >
-              <p className="text-xs font-semibold text-emerald-300">Intern @ PayMedia</p>
+              <p className="text-xs font-semibold text-emerald-300">ASE @ PayMedia</p>
             </motion.div>
           </div>
         </motion.div>

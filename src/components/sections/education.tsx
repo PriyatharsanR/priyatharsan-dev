@@ -4,12 +4,24 @@ import { motion } from "framer-motion";
 import { Section, SectionHeader, sectionTypography } from "@/components/ui/section";
 import { GraduationCap, Award, BookOpen, ExternalLink } from "lucide-react";
 
-const educations = [
+interface EducationItem {
+  institution: string;
+  degree: string;
+  classification?: string;
+  duration: string;
+  type: string;
+  accent: "emerald" | "blue" | "violet";
+  icon: React.ReactNode;
+  certificatePdf?: string;
+}
+
+const educations: EducationItem[] = [
   {
-    institution: "Rajarata University of Sri Lanka (RUSL)-Reading",
+    institution: "Rajarata University of Sri Lanka (RUSL)",
     degree: "Bachelor of Science (BSc) in Information Technology",
-    duration: "2023 – Present",
-    type: "Undergraduate",
+    classification: "Second Class Upper Division",
+    duration: "Completed",
+    type: "Bachelor's Degree",
     accent: "emerald",
     icon: <GraduationCap className="w-5 h-5 text-emerald-400" />
   },
@@ -72,6 +84,11 @@ export function Education() {
                     </div>
                     <h3 className={`mt-2 ${sectionTypography.cardTitle} font-semibold tracking-tight text-white`}>{edu.degree}</h3>
                     <p className={`mt-1 ${sectionTypography.body} leading-relaxed text-foreground/70`}>{edu.institution}</p>
+                    {edu.classification && (
+                      <span className="mt-2.5 inline-flex items-center rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                        {edu.classification}
+                      </span>
+                    )}
                     {edu.certificatePdf && (
                       <a href={edu.certificatePdf} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
                         <ExternalLink className="w-3.5 h-3.5" /> View Certification

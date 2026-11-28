@@ -14,19 +14,27 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-const projects = [
+interface ProjectItem {
+  title: string;
+  subtitle: string;
+  features: string[];
+  stack: string[];
+  github: string;
+}
+
+const projects: ProjectItem[] = [
   {
     title: "SMART AR TRAINER",
     subtitle: "Final Year Project (Group Project – Unified Explorers)",
     features: [
-      "Develop a user profile identification model that categorizes users based on fitness level for delivering personalized workout plans.",
-      "Develop a real-time pose detection and posture analysis model capable of identifying correct and incorrect exercise postures.",
-      "Implement augmented reality (AR) overlays that provide visual cues highlighting posture errors during workout activities.",
-      "Develop a mobile framework that integrates the user identification, pose detection, posture correction, and AR overlay components into a single platform for home workouts.",
-      "Evaluate the effectiveness of the proposed system in improving exercise accuracy, enhancing user engagement, and reducing the risk of injury."
+      "Developed a user profile identification model that categorizes users based on fitness level for delivering personalized workout plans.",
+      "Developed a real-time pose detection and posture analysis model capable of identifying correct and incorrect exercise postures.",
+      "Implemented augmented reality (AR) overlays that provide visual cues highlighting posture errors during workout activities.",
+      "Developed a mobile framework that integrates the user identification, pose detection, posture correction, and AR overlay components into a single platform for home workouts.",
+      "Evaluated the effectiveness of the system in improving exercise accuracy, enhancing user engagement, and reducing the risk of injury."
     ],
     stack: ["Python", "NumPy", "OpenCV", "Figma", "Draw.io", "MySQL", "Git & GitHub", "Unity (AR)", "Jupyter Notebook", "VS Code"],
-    github: "https://github.com/PriyatharsanR/SmartARTrainer",
+    github: "https://github.com/PriyatharsanR/Smart-AR-Trainer",
   },
   {
     title: "SmartFit Trainer – AI-Powered Fitness Assistant",
@@ -154,6 +162,9 @@ export function Projects() {
                     <GithubIcon className="w-3.5 h-3.5" /> Code
                   </a>
                   <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-label={isExpanded ? `Collapse ${project.title} details` : `Expand ${project.title} details`}
                     className={cn(
                       "w-9 h-9 rounded-full flex items-center justify-center border transition-all flex-shrink-0",
                       isExpanded
