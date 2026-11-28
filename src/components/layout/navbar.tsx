@@ -82,7 +82,7 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="relative px-4 py-2 text-sm font-medium transition-colors"
+                  className="relative px-4 py-2 text-sm font-medium rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
                 >
                   <span className={cn(
                     "relative z-10 transition-colors duration-300",

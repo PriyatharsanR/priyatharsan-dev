@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, X, BookOpen, Trophy, Star, Download } from "lucide-react";
 import { Section, SectionHeader, sectionTypography } from "@/components/ui/section";
 import { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
 
 type CertificateCategory = "Learning and Education" | "Achievements" | "Leadership";
 
@@ -87,7 +86,7 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
     },
     {
       title: "Web Design for Beginners",
-      institution: "Univesity of Moratuwa",
+      institution: "University of Moratuwa",
       date: "Completed",
       image: "/Certifications/Learning and Education/Web Design for Beginners.png",
       pdf: "/Certifications/Learning and Education/Web Design for Beginners.pdf"
@@ -149,7 +148,7 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
     {
       title: "Bitcode Certificate",
       institution: "BITCODE V5.o Preselection Round Inter University Coding Competition",
-      date: "2024 |",
+      date: "2024",
       image: "/Certifications/Achievements/Bitcode.jpg"
     },
     {
@@ -217,7 +216,10 @@ export function Certificates() {
   }, [selectedCategory, enlargedImage]);
 
   return (
-    <Section id="certificates" className="relative py-16 md:py-24">
+    <Section
+      id="certificates"
+      className="relative md:min-h-[calc(100vh-5.25rem)] md:flex md:flex-col md:justify-center"
+    >
       <SectionHeader
         label="Credentials"
         title="Certificates & Awards"
