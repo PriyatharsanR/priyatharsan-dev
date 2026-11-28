@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Priyatharsan | Software Engineer",
-  description: "Portfolio of Priyatharsan, a software engineer with a learning mindset.",
+  title: "Rakunathan Priyatharsan | Software Engineer",
+  description:
+    "Portfolio of Rakunathan Priyatharsan, Software Engineer interested in Full-Stack Development, AI, and Machine Learning.",
 };
 
 export default function RootLayout({

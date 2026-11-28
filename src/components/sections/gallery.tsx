@@ -123,7 +123,7 @@ export function Gallery() {
   }, [lightboxIndex, selectedAlbum, closeAlbum, closeLightbox, goToPrev, goToNext]);
 
   return (
-    <Section id="gallery" className="relative py-16 md:py-30">
+    <Section id="gallery" className="relative">
       <SectionHeader
         label="Moments"
         title="Photo Gallery"

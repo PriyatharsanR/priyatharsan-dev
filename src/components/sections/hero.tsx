@@ -151,7 +151,7 @@ export function Hero() {
 
             <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden border border-white/15 bg-[#141a2b] shadow-2xl ring-1 ring-white/10">
               <Image
-                src="/my pic.jpeg"
+                src="/profile.jpg"
                 alt="Rakunathan Priyatharsan"
                 fill
                 sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, (max-width: 1024px) 320px, 400px"

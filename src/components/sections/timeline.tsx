@@ -5,18 +5,25 @@ import { Section } from "@/components/ui/section";
 
 const timelineItems = [
   {
-    year: "May 2026 - Present",
-    title: "Intern Software Engineer",
+    year: "Present",
+    title: "Associate Software Engineer",
     organization: "PayMedia (Pvt) Ltd",
-    description: "Working as a Software Engineering Intern. Gaining industry experience in backend development, frontend development and enterprise software systems. Learning and contributing to software development, APIs, databases, and modern engineering practices.",
+    description: "Working as an Associate Software Engineer at PayMedia (Pvt) Ltd following completion of the Software Engineer Internship.",
     isCurrent: true,
   },
   {
-    year: "2023 - Present",
+    year: "May 2026 - Nov 2026",
+    title: "Software Engineer Intern",
+    organization: "PayMedia (Pvt) Ltd",
+    description: "Contributed to full-stack development for banking and fintech applications using Java, Spring Boot, React, and Next.js alongside backend APIs, databases, and enterprise software systems.",
+    isCurrent: false,
+  },
+  {
+    year: "Completed",
     title: "BSc in Information Technology",
     organization: "Rajarata University of Sri Lanka (RUSL)",
-    description: "Undergraduate degree focusing on software engineering, full-stack development, and practical technology solutions.",
-    isCurrent: true,
+    description: "Completed with Second Class Upper Division, focusing on software engineering, full-stack development, and AI/ML solutions.",
+    isCurrent: false,
   },
   {
     year: "Completed",
