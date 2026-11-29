@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, X, BookOpen, Trophy, Star, Download } from "lucide-react";
+import { ExternalLink, X, BookOpen, Trophy, Star } from "lucide-react";
 import { Section, SectionHeader, sectionTypography } from "@/components/ui/section";
 import { useState, useEffect } from "react";
 
@@ -12,7 +12,6 @@ interface Certificate {
   institution: string;
   date: string;
   image: string;
-  pdf?: string;
 }
 
 const categories: { name: CertificateCategory; icon: React.ElementType; description: string }[] = [
@@ -27,22 +26,19 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "Agile Mastery",
       institution: "Participated in a one-day workshop focused on Agile methodologies, teamwork, and project management practices.",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Agile Mastery.png",
-      pdf: "/Certifications/Learning and Education/Agile Mastery.pdf"
+      image: "/Certifications/Learning and Education/Agile Mastery.png"
     },
     {
       title: "Google AI Essentials",
       institution: "Google",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Google AI Essentials.png",
-      pdf: "/Certifications/Learning and Education/Google AI Essentials.pdf"
+      image: "/Certifications/Learning and Education/Google AI Essentials.png"
     },
     {
       title: "Supervised Machine Learning",
       institution: "Stanford / Coursera",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Supervised Machine Learning - Regression and Classification.png",
-      pdf: "/Certifications/Learning and Education/Supervised Machine Learning - Regression and Classification.pdf"
+      image: "/Certifications/Learning and Education/Supervised Machine Learning - Regression and Classification.png"
     },
     {
       title: "AI/ML Engineer - Stage 1",
@@ -54,29 +50,25 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "Diploma Transcript",
       institution: "ESOFT Metro Campus",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Diploma in English_Esoft Transcript.png",
-      pdf: "/Certifications/Learning and Education/Diploma in English_Esoft Transcript.pdf"
+      image: "/Certifications/Learning and Education/Diploma in English_Esoft Transcript.png"
     },
     {
       title: "Git Training",
       institution: "SimpliLearn",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Git Training.png",
-      pdf: "/Certifications/Learning and Education/Git Training.pdf"
+      image: "/Certifications/Learning and Education/Git Training.png"
     },
     {
       title: "Introduction to Database and SQL",
       institution: "Great Learning",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Introduction to Database and SQL.png",
-      pdf: "/Certifications/Learning and Education/Introduction to Database and SQL.pdf"
+      image: "/Certifications/Learning and Education/Introduction to Database and SQL.png"
     },
     {
       title: "Python for Beginners",
       institution: "University of Moratuwa",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Python for Beginners.png",
-      pdf: "/Certifications/Learning and Education/Python for Beginners.pdf"
+      image: "/Certifications/Learning and Education/Python for Beginners.png"
     },
     {
       title: "HTML Essential Training",
@@ -88,8 +80,7 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "Web Design for Beginners",
       institution: "University of Moratuwa",
       date: "Completed",
-      image: "/Certifications/Learning and Education/Web Design for Beginners.png",
-      pdf: "/Certifications/Learning and Education/Web Design for Beginners.pdf"
+      image: "/Certifications/Learning and Education/Web Design for Beginners.png"
     },
     {
       title: "Build a Free Website with WordPress",
@@ -109,40 +100,35 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "Top 10 Project Showcase - 7th Place",
       institution: "Innorbit Carnival",
       date: "2025",
-      image: "/Certifications/Achievements/Top 10 Project Showcase Innorbit Carnival - 7th place.png",
-      pdf: "/Certifications/Achievements/Top 10 Project Showcase Innorbit Carnival - 7th place.pdf"
+      image: "/Certifications/Achievements/Top 10 Project Showcase Innorbit Carnival - 7th place.png"
     },
 
     {
       title: "IEEE Xtreme 19.0",
       institution: "NPKoders Team | IEEE",
       date: "2025",
-      image: "/Certifications/Achievements/IEEE_XTREME_19.0_NPKoders.png",
-      pdf: "/Certifications/Achievements/IEEE_XTREME_19.0_NPKoders.pdf"
+      image: "/Certifications/Achievements/IEEE_XTREME_19.0_NPKoders.png"
     },
 
     {
       title: "Anuradhapura Colors 2024",
       institution: "Annual Award Ceremony",
       date: "2024",
-      image: "/Certifications/Achievements/Anuradhapura colors 2024.png",
-      pdf: "/Certifications/Achievements/Anuradhapura colors 2024.pdf"
+      image: "/Certifications/Achievements/Anuradhapura colors 2024.png"
     },
 
     {
       title: "Anuradhapura Colors 2023",
       institution: "Annual Award Ceremony",
       date: "2023",
-      image: "/Certifications/Achievements/Anuradhapura colors 2023.png",
-      pdf: "/Certifications/Achievements/Anuradhapura colors 2023.pdf"
+      image: "/Certifications/Achievements/Anuradhapura colors 2023.png"
     },
 
     {
       title: "IEEE Xtreme 18.0",
       institution: "NPcoders Team | IEEE",
       date: "2024",
-      image: "/Certifications/Achievements/IEEE_XTREME_18.0_NPcoders.png",
-      pdf: "/Certifications/Achievements/IEEE_XTREME_18.0_NPcoders.pdf"
+      image: "/Certifications/Achievements/IEEE_XTREME_18.0_NPcoders.png"
     },
     
     {
@@ -155,8 +141,7 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "Inter Faculty Cricket Champion 2024",
       institution: "RUSL",
       date: "2024",
-      image: "/Certifications/Achievements/Inter Faculty- Cricket- Champion -2024.png",
-      pdf: "/Certifications/Achievements/Inter Faculty- Cricket- Champion -2024.pdf"
+      image: "/Certifications/Achievements/Inter Faculty- Cricket- Champion -2024.png"
     }
   ],
   "Leadership": [
@@ -164,24 +149,21 @@ const certificatesData: Record<CertificateCategory, Certificate[]> = {
       title: "IEEE Publicity Team Leader",
       institution: "IEEE Student Branch of Rajarata University of Sri Lanka",
       date: "2025",
-      image: "/Certifications/Leadership/IEEE Publicity Team leader-2025.png",
-      pdf: "/Certifications/Leadership/IEEE Publicity Team leader-2025.pdf"
+      image: "/Certifications/Leadership/IEEE Publicity Team leader-2025.png"
     },
     
     {
       title: "YSPL Summit Participation",
       institution: "IEEE Student Branch of Rajarata University of Sri Lanka",
       date: "2025",
-      image: "/Certifications/Leadership/Priyatharsan-Participated in the YSPL Summit.png",
-      pdf: "/Certifications/Leadership/Priyatharsan-Participated in the YSPL Summit.pdf"
+      image: "/Certifications/Leadership/Priyatharsan-Participated in the YSPL Summit.png"
     },
 
     {
       title: "Web Development Team Member",
       institution: "IEEE WIE Student Branch Affinity Group - RUSL",
       date: "2025",
-      image: "/Certifications/Leadership/WIE Web development team member.png",
-      pdf: "/Certifications/Leadership/WIE Web development team member.pdf"
+      image: "/Certifications/Leadership/WIE Web development team member.png"
     },
 
     {
@@ -203,15 +185,27 @@ export function Certificates() {
   const [selectedCategory, setSelectedCategory] = useState<CertificateCategory | null>(null);
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
 
-  // Prevent background scrolling when modal is open
+  // Prevent background scrolling and support Escape when modal is open
   useEffect(() => {
     if (selectedCategory || enlargedImage) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (enlargedImage) {
+        setEnlargedImage(null);
+      } else if (selectedCategory) {
+        setSelectedCategory(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedCategory, enlargedImage]);
 
@@ -283,6 +277,8 @@ export function Certificates() {
                   <p className="text-foreground/60 text-sm mt-1">{certificatesData[selectedCategory].length} Credentials</p>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Close certificates modal"
                   onClick={() => setSelectedCategory(null)}
                   className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:text-red-400 transition-colors"
                 >
@@ -318,11 +314,12 @@ export function Certificates() {
                         </p>
                       </div>
 
-                      {/* Image & Footer Container */}
+                      {/* Image Preview Container */}
                       <div className="mt-auto flex flex-col w-full">
-                        {/* Image Box */}
-                        <div
-                          className="px-4 sm:px-6 pb-4 sm:pb-6 w-full cursor-zoom-in"
+                        <button
+                          type="button"
+                          aria-label={`Preview ${cert.title}`}
+                          className="px-4 sm:px-6 pb-4 sm:pb-6 w-full cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
                           onClick={() => setEnlargedImage(cert.image)}
                         >
                           <div className="relative block w-full aspect-[4/3] bg-white rounded-xl overflow-hidden p-2 shadow-inner group-hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-shadow duration-300">
@@ -332,26 +329,7 @@ export function Certificates() {
                               className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500"
                             />
                           </div>
-                        </div>
-
-                        {/* Consistent Height Footer for Button */}
-                        <div className="h-[60px] w-full border-t border-blue-500/10 bg-[#0f131d]">
-                          {cert.pdf ? (
-                            <a
-                              href={cert.pdf}
-                              download
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="w-full h-full flex items-center justify-center gap-2 text-sm font-bold tracking-wide text-blue-400 hover:text-white hover:bg-blue-600/20 transition-colors"
-                            >
-                              <Download className="w-4 h-4" /> Download PDF
-                            </a>
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center gap-2 text-sm font-semibold tracking-wide text-foreground/30 select-none">
-                              No PDF Available
-                            </div>
-                          )}
-                        </div>
+                        </button>
                       </div>
                     </motion.div>
                   ))}
@@ -383,6 +361,8 @@ export function Certificates() {
               className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center z-10"
             >
               <button
+                type="button"
+                aria-label="Close certificate preview"
                 onClick={() => setEnlargedImage(null)}
                 className="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors z-20"
               >

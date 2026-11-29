@@ -1,10 +1,13 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, GraduationCap } from "lucide-react";
+import { ArrowRight, Sparkles, GraduationCap, Download } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+
+const CV_PATH = "/Rakunathan_Priyatharsan_CV.pdf";
+const CV_FILENAME = "Rakunathan_Priyatharsan_CV.pdf";
 
 const titles = [
   "Software Engineer",
@@ -115,11 +118,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55 }}
-            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto"
+            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto"
           >
             <a
               href="#contact"
-              className="group relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 text-white text-base font-semibold flex items-center justify-center gap-2 shadow-[0_0_32px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="group relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 text-white text-base font-semibold flex items-center justify-center gap-2 shadow-[0_0_32px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
               <span className="relative flex items-center gap-2">
@@ -129,11 +132,29 @@ export function Hero() {
             </a>
             <a
               href="#projects"
-              className="group px-8 py-3.5 rounded-full border border-white/15 bg-white/5 text-base font-semibold text-foreground flex items-center justify-center gap-2 hover:bg-white/10 hover:border-blue-400/40 backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="group px-8 py-3.5 rounded-full border border-white/15 bg-white/5 text-base font-semibold text-foreground flex items-center justify-center gap-2 hover:bg-white/10 hover:border-blue-400/40 backdrop-blur-md transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
             >
               <Sparkles className="w-4 h-4 text-blue-400" />
               Explore work
               <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.62 }}
+            className="mt-5 flex justify-center lg:justify-start w-full"
+          >
+            <a
+              href={CV_PATH}
+              download={CV_FILENAME}
+              className="group inline-flex items-center gap-2.5 text-sm font-medium text-foreground/70 hover:text-blue-300 transition-colors"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-blue-400 group-hover:border-blue-400/50 group-hover:bg-blue-500/15 transition-all">
+                <Download className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
+              </span>
+              <span>Download CV (PDF)</span>
             </a>
           </motion.div>
         </div>
